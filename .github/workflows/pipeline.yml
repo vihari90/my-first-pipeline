@@ -1,4 +1,4 @@
-yaml
+
 name: My First Pipeline
 
 on: push
