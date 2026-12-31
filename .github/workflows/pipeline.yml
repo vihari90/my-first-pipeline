@@ -1,15 +1,15 @@
- yaml
- name: My First Pipeline
+yaml
+name: My First Pipeline
 
- on: push
+on: push
 
- jobs:
-   my-job:
-   runs-on: ubuntu-latest
-     steps:
-       - name: Build
-         run: echo "Building the app..."
-       - name: Test
-         run: echo "Testing the app..."
-       - name: Deploy
-         run: echo "Deploying the app..."
+jobs:
+  my-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build
+        run: echo "Building the app..."
+      - name: Test
+        run: echo "Testing the app..."
+      - name: Deploy
+        run: echo "Deploying the app..."
