@@ -1,15 +1,29 @@
-
 name: My First Pipeline
 
 on: push
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   my-job:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Get the code
+        uses: actions/checkout@v6
       - name: Build
-        run: echo "Building the app..."
+        run: test -f index.html
       - name: Test
-        run: echo "Testing the app..."
+        run: grep "Hello" index.html
+      - name: Package the page
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
       - name: Deploy
-        run: echo "Deploying the app..."
+        id: deployment
+        uses: actions/deploy-pages@v5
